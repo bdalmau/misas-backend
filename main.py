@@ -36,6 +36,14 @@ def test_firestore():
     doc_ref.set({"mensaje": "Firestore conectado"})
     return {"ok": True, "mensaje": "Documento creado en Firestore"}
 
+
+# ---------------------------------------------------------
+# Endpoint para mantener el backend despierto
+# ---------------------------------------------------------
+@app.get("/ping")
+def ping():
+    return {"status": "ok"}
+
 # ---------------------------------------------------------
 # Registrar router de fichas
 # ---------------------------------------------------------
